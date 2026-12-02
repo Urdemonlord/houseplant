@@ -9,6 +9,9 @@ const ENTRY =
 
 const words = ENTRY.trim().split(/\s+/).length;
 const chars = [...ENTRY].length;
+if (ENTRY !== ENTRY.trim() || /\s{2,}/.test(ENTRY)) {
+  throw new Error("entry must not have leading/trailing or consecutive whitespace");
+}
 if (chars < 1 || chars > 140) {
   throw new Error(`entry is ${chars} characters, gate needs 1-140`);
 }
